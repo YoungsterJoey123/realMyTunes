@@ -99,6 +99,8 @@
   -fx-text-fill: -text;
   -fx-font-size: 18px;
   -fx-padding: 4 8 4 8;
+  -fx-min-width: 42;
+  -fx-pref-width: 42;
 }
 
 #btnRewind:hover, #btnSkip:hover {

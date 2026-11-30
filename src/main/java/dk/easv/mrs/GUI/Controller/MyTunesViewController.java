@@ -18,6 +18,8 @@ import javafx.scene.image.ImageView;
 import javafx.scene.media.Media;
 import javafx.scene.media.MediaPlayer;
 import javafx.util.Duration;
+import java.util.ArrayList;
+import java.util.List;
 
 import java.io.File;
 import java.net.URL;
@@ -53,6 +55,9 @@ public class MyTunesViewController implements Initializable
   private MediaPlayer mediaPlayer;
   private Song currentSong;
   private Song selectedSong;
+  private List<Song> queue = new ArrayList<>();   // the list the current song came from
+  private int queueIndex = -1;                    // position of the current song in the queue
+  private boolean queueFromPlaylist = false;
   private boolean userSeeking = false;   // true while the user holds the time slider
   private boolean filterActive = false;
 
@@ -470,8 +475,10 @@ public class MyTunesViewController implements Initializable
     // keep the play/pause button in sync
     mediaPlayer.statusProperty().addListener((obs, old, status) -> updatePlayButton());
     mediaPlayer.setOnEndOfMedia(() -> {
-      mediaPlayer.stop();
-      updatePlayButton();
+      if (!playNext()) {          // end of the list
+        mediaPlayer.stop();
+        updatePlayButton();
+      }
     });
 
     media.setOnError(() -> System.out.println("Media error: " + media.getError()));
@@ -482,6 +489,16 @@ public class MyTunesViewController implements Initializable
 
   public void handleRewindClick(ActionEvent actionEvent)
   {
+    if (mediaPlayer == null) return;
+
+    if (mediaPlayer.getCurrentTime().toSeconds() > 3 || queueIndex <= 0) {
+      mediaPlayer.seek(Duration.ZERO);          // restart the current song
+    } else {
+      queueIndex--;                             // go back one song
+      Song previous = queue.get(queueIndex);
+      playSong(previous);
+      selectPlayingSong(previous);
+    }
   }
 
   public void handlePauseClick(ActionEvent actionEvent)
@@ -492,7 +509,7 @@ public class MyTunesViewController implements Initializable
             && (currentSong == null || selected.getId() != currentSong.getId());
 
     if (isNewSong) {
-      playSong(selected);
+      startFromSelection(selected);
       return;
     }
     if (mediaPlayer == null) return;
@@ -515,6 +532,80 @@ public class MyTunesViewController implements Initializable
 
   public void handleSkipClick(ActionEvent actionEvent)
   {
+    if (mediaPlayer == null) return;
+    playNext();
+  }
+
+  /** Remembers which list the song was selected in, so the songs after it can be played in order. */
+  private void startFromSelection(Song song)
+  {
+    boolean fromPlaylist = tblPlaylistSongs.getSelectionModel().getSelectedItem() != null;
+    List<Song> source = fromPlaylist ? tblPlaylistSongs.getItems() : tblSong.getItems();
+    int index = fromPlaylist
+        ? tblPlaylistSongs.getSelectionModel().getSelectedIndex()
+        : tblSong.getSelectionModel().getSelectedIndex();
+
+    if (index < 0) index = indexOfSong(source, song);
+    if (index < 0) {                    // song is not in the list (for example filtered away)
+      source = List.of(song);
+      index = 0;
+    }
+
+    queue = new ArrayList<>(source);    // a copy, so changing lists during playback doesn't break it
+    queueIndex = index;
+    queueFromPlaylist = fromPlaylist;
+    playSong(song);
+  }
+
+  /** Plays the next song that has a file. Returns false if there is none (end of the list). */
+  private boolean playNext()
+  {
+    while (queueIndex + 1 < queue.size()) {
+      queueIndex++;
+      Song next = queue.get(queueIndex);
+      if (next.getFilePath() != null && new File(next.getFilePath()).exists()) {
+        playSong(next);
+        selectPlayingSong(next);
+        return true;
+      }
+    }
+    return false;
+  }
+
+  /** Moves the selection to the song that is playing now, so the play button and the list agree. */
+  private void selectPlayingSong(Song song)
+  {
+    if (queueFromPlaylist) {
+      int i = positionOf(tblPlaylistSongs.getItems(), song);
+      if (i >= 0) {
+        tblPlaylistSongs.getSelectionModel().select(i);
+        tblPlaylistSongs.scrollTo(i);
+      }
+    } else {
+      int i = positionOf(tblSong.getItems(), song);
+      if (i >= 0) {
+        tblSong.getSelectionModel().select(i);
+        tblSong.scrollTo(i);
+      }
+    }
+  }
+
+  /** Uses the queue position when it still matches (handles the same song twice), otherwise searches by id. */
+  private int positionOf(List<Song> items, Song song)
+  {
+    if (queueIndex >= 0 && queueIndex < items.size()
+        && items.get(queueIndex).getId() == song.getId()) {
+      return queueIndex;
+    }
+    return indexOfSong(items, song);
+  }
+
+  private int indexOfSong(List<Song> list, Song song)
+  {
+    for (int i = 0; i < list.size(); i++) {
+      if (list.get(i).getId() == song.getId()) return i;
+    }
+    return -1;
   }
 
 }
