@@ -15,8 +15,7 @@
 <?import javafx.scene.text.Font?>
 
 <BorderPane prefHeight="583.0" prefWidth="1339.0" stylesheets="@../css/Farver.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="dk.easv.mrs.GUI.Controller.MyTunesViewController">   <top>
-      <HBox alignment="CENTER_LEFT" spacing="16.0" BorderPane.alignment="CENTER">
-         <padding>
+   <HBox styleClass="topbar" alignment="CENTER_LEFT" spacing="16.0" BorderPane.alignment="CENTER">         <padding>
             <Insets bottom="16.0" left="16.0" right="16.0" top="16.0" />
          </padding>
          <children>
@@ -49,9 +48,8 @@
             <Insets bottom="16.0" left="16.0" right="16.0" top="16.0" />
          </padding>
          <children>
-            <VBox prefHeight="420.0" prefWidth="354.0" spacing="16.0">
-               <children>
-                  <Label text="Playlists">
+            <VBox styleClass="card" prefHeight="420.0" prefWidth="354.0" spacing="16.0">               <children>
+               <Label styleClass="section-title" text="Playlists">
                      <font>
                         <Font size="18.0" />
                      </font>
@@ -78,9 +76,8 @@
                   <Insets bottom="16.0" left="16.0" right="16.0" top="16.0" />
                </padding>
             </VBox>
-            <VBox prefHeight="420.0" prefWidth="276.0" spacing="16.0">
-               <children>
-                  <Label text="Songs in playlist">
+            <VBox styleClass="card" prefHeight="420.0" prefWidth="276.0" spacing="16.0">               <children>
+               <Label styleClass="section-title" text="Songs in playlist">
                      <font>
                         <Font size="18.0" />
                      </font>
@@ -106,10 +103,8 @@
                   <Button fx:id="btnAddToPlaylist" mnemonicParsing="false" onAction="#handleAddClick" prefHeight="31.0" prefWidth="50.0" text="←" />
                </children>
             </VBox>
-            <VBox prefHeight="420.0" prefWidth="584.0" spacing="16.0">
-               <children>
-                  <Label text="All songs">
-                     <font>
+            <VBox styleClass="card" prefHeight="420.0" prefWidth="584.0" spacing="16.0">               <children>
+               <Label styleClass="section-title" text="All songs">                     <font>
                         <Font size="18.0" />
                      </font>
                   </Label>

@@ -15,7 +15,7 @@
       <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
    </padding>
    <children>
-      <Label fx:id="lblHeader" text="New Song">
+      <Label fx:id="lblHeader" styleClass="section-title" text="New Song">
          <font>
             <Font size="18.0" />
          </font>

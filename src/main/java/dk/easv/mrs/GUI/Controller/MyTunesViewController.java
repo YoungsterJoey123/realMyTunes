@@ -17,6 +17,7 @@ import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.image.ImageView;
 import javafx.scene.media.Media;
 import javafx.scene.media.MediaPlayer;
+import javafx.util.Duration;
 
 import java.io.File;
 import java.net.URL;
@@ -52,6 +53,7 @@ public class MyTunesViewController implements Initializable
   private MediaPlayer mediaPlayer;
   private Song currentSong;
   private Song selectedSong;
+  private boolean userSeeking = false;   // true while the user holds the time slider
   private boolean filterActive = false;
 
   public MyTunesViewController()
@@ -187,6 +189,15 @@ public class MyTunesViewController implements Initializable
     });
     tblSong.getSelectionModel().selectedItemProperty()
             .addListener((obs, oldSong, newSong) -> updatePlayButton());
+
+    // time slider: stop the automatic updates while the user holds it, then jump on release
+    sldSongLength.setOnMousePressed(e -> userSeeking = true);
+    sldSongLength.setOnMouseReleased(e -> {
+      if (mediaPlayer != null) {
+        mediaPlayer.seek(Duration.seconds(sldSongLength.getValue()));
+      }
+      userSeeking = false;
+    });
   }
 
   private void displayError(Throwable t)
@@ -446,13 +457,14 @@ public class MyTunesViewController implements Initializable
             () -> sldSongLength.setMax(media.getDuration().toSeconds()));
 
     mediaPlayer.currentTimeProperty().addListener((obs, old, now) -> {
-      if (!sldSongLength.isValueChanging())
+      if (!userSeeking)
       {
         sldSongLength.setValue(now.toSeconds());
       }
-      lblTimePassed.setText(formatTime(now.toSeconds()));
-      lblTimeLeft.setText(
-              formatTime(media.getDuration().toSeconds() - now.toSeconds()));
+      int total = (int) Math.round(media.getDuration().toSeconds());
+      int passed = (int) now.toSeconds();
+      lblTimePassed.setText(formatTime(passed));
+      lblTimeLeft.setText(formatTime(total - passed));   // always adds up to the total
     });
 
     // keep the play/pause button in sync

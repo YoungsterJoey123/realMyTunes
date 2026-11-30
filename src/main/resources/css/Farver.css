@@ -1,126 +1,230 @@
-/* ===== Base ===== */
+/* ===== Palette (change the accent here and everything follows) ===== */
 .root {
-  -fx-background-color: #242628;           /* softer than black */
+  -accent: #3DAA7D;              /* emerald, the main identity color */
+  -accent-2: #E0B15A;            /* warm gold, used sparingly for highlights */
+  -on-accent: #0E1A15;           /* text on top of the accent color */
+
+  /* muted sage-green surfaces: greyer and softer than before */
+  -bg: #0A130E;
+  -surface: #0E1A13;
+  -surface-alt: #11201A;
+  -surface-high: #182B21;
+  -border: #1F362A;
+  -text: #DCE8E1;
+  -text-dim: #7F9C8D;
+
+  -fx-background-color: -bg;
   -fx-font-family: "Segoe UI", Arial, sans-serif;
   -fx-font-size: 13px;
-  -fx-text-fill: #E8E8E8;                  /* off-white, not pure white */
+  -fx-text-fill: -text;
+
+  /* removes the default blue focus glow */
+  -fx-focus-color: transparent;
+  -fx-faint-focus-color: transparent;
 }
 
 .label {
-  -fx-text-fill: #E8E8E8;
+  -fx-text-fill: -text;
 }
 
-.text {
-  -fx-fill: #E8E8E8;
+/* ===== Top bar (needs styleClass="topbar" on the top HBox, optional) ===== */
+.topbar {
+  -fx-background-color: -surface;
+  -fx-border-color: transparent transparent derive(-accent, -35%) transparent;
+  -fx-border-width: 0 0 2 0;
 }
 
 /* ===== Buttons ===== */
 .button {
-  -fx-background-color: #2FBF5B;           /* slightly softer green */
-  -fx-text-fill: #101010;
-  -fx-font-weight: bold;
-  -fx-background-radius: 18;
+  -fx-background-color: -surface-high;
+  -fx-text-fill: -text;
+  -fx-background-radius: 10;
+  -fx-border-color: transparent;
+  -fx-border-radius: 10;
   -fx-padding: 6 16 6 16;
   -fx-cursor: hand;
 }
 
 .button:hover {
-  -fx-background-color: #4BD675;
+  -fx-background-color: derive(-surface-high, 12%);
+  -fx-border-color: -accent;
 }
 
 .button:pressed {
-  -fx-background-color: #249A47;
+  -fx-background-color: -accent;
+  -fx-text-fill: -on-accent;
+}
+
+/* the Save button in the song dialog (defaultButton="true") */
+.button:default {
+  -fx-background-color: -accent;
+  -fx-text-fill: -on-accent;
+  -fx-font-weight: bold;
+}
+
+.button:default:hover {
+  -fx-background-color: derive(-accent, 12%);
 }
 
 .button:disabled {
-  -fx-background-color: #4A4D50;
-  -fx-text-fill: #9A9DA0;
+  -fx-background-color: -surface;
+  -fx-text-fill: derive(-text-dim, -30%);
+}
+
+/* ===== Player controls ===== */
+#btnPause {
+  -fx-background-color: -accent;
+  -fx-text-fill: -on-accent;
+  -fx-background-radius: 50;
+  -fx-border-radius: 50;
+  -fx-min-width: 42;
+  -fx-min-height: 42;
+  -fx-pref-width: 42;
+  -fx-pref-height: 42;
+  -fx-padding: 0;
+  -fx-font-size: 16px;
+}
+
+#btnPause:hover {
+  -fx-background-color: derive(-accent, 15%);
+  -fx-border-color: transparent;
+}
+
+#btnPause:pressed {
+  -fx-background-color: derive(-accent, -15%);
+}
+
+#btnRewind, #btnSkip {
+  -fx-background-color: transparent;
+  -fx-text-fill: -text;
+  -fx-font-size: 18px;
+  -fx-padding: 4 8 4 8;
+}
+
+#btnRewind:hover, #btnSkip:hover {
+  -fx-background-color: transparent;
+  -fx-border-color: transparent;
+  -fx-text-fill: -accent;
+}
+
+#btnRewind:pressed, #btnSkip:pressed {
+  -fx-background-color: transparent;
+  -fx-text-fill: derive(-accent, -20%);
+}
+
+/* now playing text */
+#lblSongName {
+  -fx-font-size: 15px;
+  -fx-font-weight: bold;
+  -fx-text-fill: -text;
+  -fx-effect: dropshadow(gaussian, rgba(224, 177, 90, 0.55), 10, 0.2, 0, 0);
+}
+
+#lblArtist, #lblTimePassed, #lblTimeLeft {
+  -fx-text-fill: -text-dim;
 }
 
 /* ===== Text fields ===== */
 .text-field {
-  -fx-background-color: #3A3D40;
-  -fx-text-fill: #F2F2F2;
-  -fx-prompt-text-fill: #A0A3A6;
-  -fx-background-radius: 18;
+  -fx-background-color: -surface-high;
+  -fx-text-fill: -text;
+  -fx-prompt-text-fill: -text-dim;
+  -fx-background-radius: 10;
+  -fx-border-color: transparent;
+  -fx-border-radius: 10;
   -fx-padding: 6 12 6 12;
 }
 
 .text-field:focused {
-  -fx-border-color: #2FBF5B;
-  -fx-border-radius: 18;
+  -fx-border-color: -accent;
 }
 
 /* ===== Tables and lists ===== */
 .table-view,
 .list-view {
-  -fx-background-color: #2E3033;           /* lighter than the window */
-  -fx-control-inner-background: #2E3033;
-  -fx-control-inner-background-alt: #34373A;   /* zebra striping */
+  -fx-background-color: -surface;
+  -fx-control-inner-background: -surface;
+  -fx-control-inner-background-alt: -surface-alt;
   -fx-table-cell-border-color: transparent;
   -fx-background-insets: 0;
   -fx-padding: 0;
-  -fx-border-color: #45484B;
-  -fx-border-radius: 6;
-  -fx-background-radius: 6;
+  -fx-border-color: -border;
+  -fx-border-radius: 8;
+  -fx-background-radius: 8;
 }
 
 .table-view .column-header-background {
-  -fx-background-color: #1B1D1F;           /* darkest = header stands out */
+  -fx-background-color: derive(-bg, -20%);
+  -fx-background-radius: 8 8 0 0;
 }
 
 .table-view .column-header,
 .table-view .filler {
-  -fx-background-color: #1B1D1F;
-  -fx-border-color: transparent transparent #2FBF5B transparent;
-  -fx-border-width: 0 0 2 0;
+  -fx-background-color: derive(-bg, -20%);
+  -fx-border-color: transparent transparent -border transparent;
+  -fx-border-width: 0 0 1 0;
+  -fx-size: 34;
 }
 
 .table-view .column-header .label {
-  -fx-text-fill: #FFFFFF;
+  -fx-text-fill: -text-dim;
   -fx-font-weight: bold;
+  -fx-font-size: 12px;
 }
 
 .table-row-cell,
 .list-cell {
-  -fx-text-fill: #E8E8E8;
+  -fx-text-fill: -text;
 }
 
 .table-row-cell:hover,
 .list-cell:hover {
-  -fx-background-color: #3F4245;
+  -fx-background-color: -surface-high;
 }
 
 .table-row-cell:selected,
 .list-cell:selected {
-  -fx-background-color: #1F6B3A;           /* clear green selection */
+  -fx-background-color: derive(-accent, -60%);
 }
 
 .table-row-cell:selected .table-cell,
 .list-cell:selected {
-  -fx-text-fill: #FFFFFF;
+  -fx-text-fill: white;
 }
 
 .table-cell {
-  -fx-text-fill: #E8E8E8;
+  -fx-text-fill: -text;
+  -fx-padding: 6 8 6 8;
+}
+
+.list-cell {
+  -fx-padding: 8 12 8 12;
+}
+
+.table-view .placeholder .label,
+.list-view .placeholder .label {
+  -fx-text-fill: -text-dim;
 }
 
 /* ===== Sliders ===== */
 .slider .track {
-  -fx-background-color: #4A4D50;
+  -fx-background-color: -border;
   -fx-background-radius: 4;
   -fx-pref-height: 4;
 }
 
 .slider .thumb {
-  -fx-background-color: #2FBF5B;
+  -fx-background-color: -accent;
+  -fx-background-insets: 0;
   -fx-background-radius: 8;
   -fx-pref-width: 14;
   -fx-pref-height: 14;
+  -fx-effect: dropshadow(gaussian, rgba(61, 170, 125, 0.6), 10, 0.3, 0, 0);
 }
 
 .slider .thumb:hover {
-  -fx-background-color: #4BD675;
+  -fx-background-color: derive(-accent, 20%);
+  -fx-effect: dropshadow(gaussian, rgba(61, 170, 125, 0.85), 14, 0.4, 0, 0);
 }
 
 /* ===== Scrollbars ===== */
@@ -129,12 +233,12 @@
 }
 
 .scroll-bar .thumb {
-  -fx-background-color: #606366;
+  -fx-background-color: -surface-high;
   -fx-background-radius: 10;
 }
 
 .scroll-bar .thumb:hover {
-  -fx-background-color: #2FBF5B;
+  -fx-background-color: -accent;
 }
 
 .scroll-bar .increment-button,
@@ -148,3 +252,29 @@
   -fx-shape: " ";
   -fx-padding: 0;
 }
+
+/* ===== Identity touches ===== */
+
+/* rounded panels behind Playlists / Songs in playlist / All songs (needs styleClass="card") */
+.card {
+  -fx-background-color: derive(-bg, 4%);
+  -fx-background-radius: 14;
+  -fx-border-color: -border;
+  -fx-border-radius: 14;
+}
+
+/* headings with an emerald marker on the left (needs styleClass="section-title") */
+.section-title {
+  -fx-text-fill: -text;
+  -fx-font-weight: bold;
+  -fx-border-color: transparent transparent transparent -accent;
+  -fx-border-width: 0 0 0 3;
+  -fx-padding: 0 0 0 10;
+  -fx-effect: dropshadow(gaussian, rgba(61, 170, 125, 0.35), 8, 0.15, 0, 0);
+}
+
+/* soft emerald glow around the play button */
+#btnPause {
+  -fx-effect: dropshadow(gaussian, rgba(61, 170, 125, 0.45), 14, 0.2, 0, 0);
+}
+
