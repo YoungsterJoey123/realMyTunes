@@ -438,7 +438,10 @@ public class MyTunesViewController implements Initializable
     File file = new File(song.getFilePath());
     if (!file.exists())
     {
-      System.out.println("File not found: " + file.getAbsolutePath());
+      Alert alert = new Alert(Alert.AlertType.WARNING,
+          "The file for \"" + song.getTitle() + "\" was not found:\n" + song.getFilePath());
+      alert.setHeaderText("Song file missing");
+      alert.showAndWait();
       return;                      // old song keeps playing, nothing is disposed
     }
 
